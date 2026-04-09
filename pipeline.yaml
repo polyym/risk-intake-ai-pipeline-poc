@@ -1,0 +1,153 @@
+# ──────────────────────────────────────────────────────────────────────
+# Risk Intake AI Pipeline — Configuration
+# ──────────────────────────────────────────────────────────────────────
+#
+# This file controls all domain-specific behavior. To adapt the pipeline
+# to a new domain, edit this file, write new prompts in prompts/, and
+# update the Pydantic schemas in src/pipeline/models.py.
+#
+# The default configuration ships with a financial-services example
+# (AML/KYC client risk assessment + onboarding action summary).
+# ──────────────────────────────────────────────────────────────────────
+
+pipeline:
+  name: "Risk Intake AI Pipeline"
+  model: "gemini-3-flash-preview"
+
+# ── Input Configuration ──────────────────────────────────────────────
+
+input:
+  csv_file: "data/sample_applications.csv"
+
+  # Which column uniquely identifies each record (used for checkpointing,
+  # logging, deduplication, and display).
+  record_id_field: "application_id"
+
+  # Which column holds the human-readable name (shown in the results table).
+  display_name_field: "client_name"
+
+  # All columns that must be present in the CSV — ingestion fails if any
+  # are missing.
+  required_columns:
+    - application_id
+    - client_name
+    - client_type
+    - requested_services
+    - estimated_aum
+    - submission_date
+    - status
+    - description
+
+  # Per-field validation rules applied to each row.
+  # Supported types: "not_empty" (non-null, non-blank), "numeric" (int coercion).
+  validations:
+    client_name: "not_empty"
+    description: "not_empty"
+    estimated_aum: "numeric"
+
+# ── AI Stages ────────────────────────────────────────────────────────
+#
+# The pipeline always runs two sequential stages. Stage 2 receives the
+# Stage 1 output as additional context.
+
+stages:
+  stage_1:
+    name: "Risk Assessment"
+    system_prompt: "prompts/risk_assessment_system.md"
+    user_prompt_template: |
+      <application>
+      {record_json}
+      </application>
+
+      Review this application and produce a risk assessment.
+    output_model: "RiskAssessment"
+
+  stage_2:
+    name: "Action Summary"
+    system_prompt: "prompts/action_summary_system.md"
+    user_prompt_template: |
+      <application>
+      {record_json}
+      </application>
+
+      <risk_assessment>
+      {stage_1_json}
+      </risk_assessment>
+
+      Produce an action summary for this application, incorporating the completed risk assessment.
+    output_model: "OnboardingSummary"
+
+# ── Output Configuration ─────────────────────────────────────────────
+#
+# Defines the columns for the flattened summary CSV. Each entry maps a
+# column header to a dot-path on the EnrichedResult model.
+#
+# Dot-path segments: "application", "risk_assessment", "onboarding_summary"
+# correspond to the three sub-models on EnrichedResult.
+#
+# Special format options:
+#   join:<attr>  — for list[obj] fields, join obj.<attr> with "; "
+
+output:
+  csv_columns:
+    - header: "application_id"
+      source: "application.application_id"
+    - header: "client_name"
+      source: "application.client_name"
+    - header: "client_type"
+      source: "application.client_type"
+    - header: "estimated_aum"
+      source: "application.estimated_aum"
+    - header: "risk_level"
+      source: "risk_assessment.risk_level"
+    - header: "compliance_flags"
+      source: "risk_assessment.compliance_flags"
+      format: "join:flag"
+    - header: "complexity"
+      source: "onboarding_summary.complexity"
+    - header: "estimated_onboarding_days"
+      source: "onboarding_summary.estimated_onboarding_days"
+    - header: "recommended_action"
+      source: "risk_assessment.recommended_action"
+    - header: "summary"
+      source: "onboarding_summary.summary"
+
+  skipped_columns:
+    - "application_id"
+    - "skip_reason"
+
+# ── Display Configuration ────────────────────────────────────────────
+#
+# Controls the Rich console table shown during pipeline execution.
+
+display:
+  # The field used to color-code rows by severity.
+  severity_field: "risk_assessment.risk_level"
+  severity_colors:
+    LOW: "green"
+    MEDIUM: "yellow"
+    HIGH: "dark_orange"
+    CRITICAL: "red"
+
+  # Fields where the severity value indicates "no numeric days" (show "—").
+  severity_suppress_days:
+    - "CRITICAL"
+
+  table_columns:
+    - header: "Record ID"
+      field: "record_id"
+      style: "cyan"
+      width: 16
+    - header: "Name"
+      field: "display_name"
+      width: 38
+    - header: "Risk"
+      field: "risk_assessment.risk_level"
+      width: 10
+    - header: "Complexity"
+      field: "onboarding_summary.complexity"
+      width: 12
+    - header: "Days"
+      field: "onboarding_summary.estimated_onboarding_days"
+      width: 6
+      justify: "right"

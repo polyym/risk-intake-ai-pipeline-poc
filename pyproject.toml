@@ -1,0 +1,35 @@
+[project]
+name = "risk-intake-ai-pipeline-poc"
+version = "1.0.0"
+description = "A configurable two-stage AI pipeline that processes intake records through Gemini for risk assessment and action summary generation."
+requires-python = ">=3.13"
+
+dependencies = [
+    "google-genai>=1.70",
+    "pydantic>=2.12",
+    "polars>=1.39",
+    "python-dotenv>=1.2",
+    "rich>=14.0",
+    "pyyaml>=6.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src"]
+
+[project.scripts]
+risk-intake-pipeline = "src.pipeline.main:main"
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=9.0",
+    "pytest-mock>=3.15",
+    "pytest-asyncio>=1.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"

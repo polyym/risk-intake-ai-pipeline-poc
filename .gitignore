@@ -1,0 +1,21 @@
+# Secrets
+.env
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+*.egg-info/
+dist/
+build/
+
+# Testing
+.pytest_cache/
+
+# Runtime output
+logs/
+output/
+
+# Private data — sample_applications.csv is tracked; user data is not
+data/*
+!data/sample_applications.csv

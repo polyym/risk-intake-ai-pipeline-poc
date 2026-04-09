@@ -1,0 +1,114 @@
+{
+  "risk_assessment": {
+    "APP-MOCK-001": {
+      "application_id": "APP-MOCK-001",
+      "risk_level": "LOW",
+      "compliance_flags": [],
+      "reasoning": "Northstar County Teachers Pension is a domestic public pension fund with a long operating history and transparent governance by an elected board of trustees. Source of funds is verifiable through member payroll contributions and county appropriations. All required documentation has been received including the plan charter, funding policy, and authorized signatory certifications. No concerns identified across any of the six risk dimensions.",
+      "recommended_action": "Proceed with standard customer due diligence (CDD)."
+    },
+    "APP-MOCK-002": {
+      "application_id": "APP-MOCK-002",
+      "risk_level": "CRITICAL",
+      "compliance_flags": [
+        {
+          "flag": "Shell entity ownership chain",
+          "detail": "Ownership is layered through three shell companies registered in separate low-transparency jurisdictions with no clear path to an identifiable beneficial owner."
+        },
+        {
+          "flag": "No audited financial history",
+          "detail": "The firm was incorporated less than a year ago and has produced no audited financials, bank references, or independent verification of its claimed revenue."
+        },
+        {
+          "flag": "Unsubstantiated source of capital",
+          "detail": "Declared capital originates from commodity brokerage fees but no contracts, invoices, or transaction records have been provided to support this claim."
+        },
+        {
+          "flag": "Avoidance of verification procedures",
+          "detail": "The applicant has cancelled two scheduled verification calls and has communicated exclusively through an unaffiliated intermediary."
+        },
+        {
+          "flag": "Pressure to bypass review",
+          "detail": "The applicant is pressing for immediate account activation while simultaneously refusing to supply standard onboarding materials."
+        },
+        {
+          "flag": "Hostility toward compliance procedures",
+          "detail": "The applicant described the document requirements as unreasonable for a routine mandate, signaling resistance to standard controls."
+        }
+      ],
+      "reasoning": "This application raises critical concerns across multiple dimensions. Entity type and jurisdiction present immediate risk — a recently formed entity in a low-oversight jurisdiction with layered shell ownership. Ownership transparency is entirely absent with no identifiable beneficial owner. Source of capital is vague and wholly undocumented. Documentation is critically deficient. Behavioral signals show a pattern of evasion combined with urgency, which is a well-established combination of warning indicators.",
+      "recommended_action": "Escalate to Chief Compliance Officer immediately. No onboarding activity should proceed until a full compliance review is completed."
+    },
+    "APP-MOCK-003": {
+      "application_id": "APP-MOCK-003",
+      "risk_level": "LOW",
+      "compliance_flags": [],
+      "reasoning": "Maria Gonzalez is a retired hospital administrator with a 30-year career at a regional healthcare system. Source of wealth is verifiable through employment records, pension disbursements, and proceeds from the sale of a medical office building. Complete documentation has been provided including government-issued identification, proof of address, and account statements. The client has been responsive and cooperative throughout the application process. No flags across any risk dimension.",
+      "recommended_action": "Proceed with standard customer due diligence (CDD)."
+    }
+  },
+  "onboarding_summary": {
+    "APP-MOCK-001": {
+      "application_id": "APP-MOCK-001",
+      "client_name": "Northstar County Teachers Pension",
+      "summary": "Northstar County Teachers Pension is a domestic public pension fund seeking a conservative fixed income allocation. This is a straightforward institutional onboarding with all governance documentation already in hand and no compliance blockers.",
+      "complexity": "STANDARD",
+      "key_requirements": [
+        "Establish institutional account for the fixed income mandate",
+        "Verify plan charter authorizes the specific investment strategies and allocation amounts",
+        "Confirm authorized signatories against the provided certification list",
+        "Configure reporting cadence aligned with the fund's quarterly trustee meeting schedule"
+      ],
+      "estimated_onboarding_days": 5,
+      "next_steps": [
+        "Verify signatory certifications and confirm account documentation is complete",
+        "Schedule introductory call with the fund's investment staff to confirm mandate parameters",
+        "Prepare investment management agreement for board-authorized strategies",
+        "Set up quarterly performance reporting per plan charter requirements"
+      ],
+      "risk_level": "LOW"
+    },
+    "APP-MOCK-002": {
+      "application_id": "APP-MOCK-002",
+      "client_name": "Vantage Offshore Consulting Ltd",
+      "summary": "Vantage Offshore Consulting Ltd is a recently formed entity with layered shell ownership and no verifiable financial history. This application has been flagged as CRITICAL risk due to multiple warning indicators — all onboarding activity is suspended pending compliance review.",
+      "complexity": "COMPLEX",
+      "key_requirements": [
+        "Full compliance review by Chief Compliance Officer before any onboarding activity",
+        "Complete beneficial ownership disclosure identifying all ultimate beneficial owners through the shell entity chain",
+        "Verified source of capital documentation including audited financials and bank references",
+        "Direct communication with the principal — intermediary-only communication is not acceptable for identity verification",
+        "Full corporate formation documents, authorized signatory list, and governance records"
+      ],
+      "estimated_onboarding_days": 21,
+      "next_steps": [
+        "Escalate to Chief Compliance Officer for review before any onboarding activity proceeds",
+        "Issue formal documentation request citing all missing verification materials — set 30-day deadline for response",
+        "Request direct meeting with beneficial owner(s) — decline to proceed through intermediary only",
+        "Conduct enhanced screening on the intermediary firm and all named parties",
+        "If documentation is not provided within 30 days, recommend formal decline of the application"
+      ],
+      "risk_level": "CRITICAL"
+    },
+    "APP-MOCK-003": {
+      "application_id": "APP-MOCK-003",
+      "client_name": "Maria Gonzalez",
+      "summary": "Maria Gonzalez is a retired healthcare administrator seeking conservative wealth management with a focus on income generation and preservation. This is a standard individual onboarding with complete documentation and no compliance concerns.",
+      "complexity": "MODERATE",
+      "key_requirements": [
+        "Configure portfolio for income generation with capital preservation focus",
+        "Transfer existing brokerage holdings to managed account — coordinate with current custodian",
+        "Establish beneficiary designations and review estate planning considerations",
+        "Set up comprehensive wealth management reporting with quarterly reviews"
+      ],
+      "estimated_onboarding_days": 8,
+      "next_steps": [
+        "Schedule wealth planning consultation to finalize investment objectives and risk parameters",
+        "Initiate account transfer process — request transfer paperwork from current custodian",
+        "Prepare investment proposal aligned with income-focused mandate for client review",
+        "Coordinate with client's estate attorney on beneficiary and trust designations"
+      ],
+      "risk_level": "LOW"
+    }
+  }
+}
